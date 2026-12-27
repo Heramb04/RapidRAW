@@ -3321,11 +3321,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Skrýt upozornění na oříznutí",
+        "hideFocusPeaking": "Skrýt focus peaking",
         "histogram": "Histogram",
         "luma": "Luma",
         "parade": "Parade",
         "rgb": "Překrytí RGB",
         "showClipping": "Zobrazit upozornění na oříznutí",
+        "showFocusPeaking": "Zobrazit focus peaking",
         "vectorscope": "Vektoroskop"
       }
     },

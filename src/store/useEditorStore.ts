@@ -64,6 +64,7 @@ interface EditorState {
   uncroppedAdjustedPreviewUrl: string | null;
   interactivePatch: InteractivePatch | null;
   showOriginal: boolean;
+  showFocusPeaking: boolean;
   compareView: CompareView;
   splitPosition: number;
   originalPreview: { path: string; url: string | null } | null;
@@ -405,6 +406,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   finalPreviewUrl: null,
   uncroppedAdjustedPreviewUrl: null,
   showOriginal: false,
+  showFocusPeaking: false,
   compareView: 'off',
   splitPosition: 0.5,
   originalPreview: null,

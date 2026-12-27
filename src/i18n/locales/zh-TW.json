@@ -3092,11 +3092,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "隱藏剪裁警告",
+        "hideFocusPeaking": "隱藏峰值對焦",
         "histogram": "直方圖",
         "luma": "亮度",
         "parade": "分量",
         "rgb": "RGB 疊加",
         "showClipping": "顯示剪裁警告",
+        "showFocusPeaking": "顯示峰值對焦",
         "vectorscope": "向量示波器"
       }
     },

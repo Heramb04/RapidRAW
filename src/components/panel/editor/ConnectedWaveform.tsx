@@ -11,12 +11,13 @@ interface ConnectedWaveformProps {
 }
 
 export default function ConnectedWaveform({ setDisplayMode, setAdjustments, theme }: ConnectedWaveformProps) {
-  const { hasWaveform, hasHistogram, activeWaveformChannel, showClipping } = useEditorStore(
+  const { hasWaveform, hasHistogram, activeWaveformChannel, showClipping, showFocusPeaking } = useEditorStore(
     useShallow((state) => ({
       hasWaveform: !!state.waveform,
       hasHistogram: !!state.histogram?.red,
       activeWaveformChannel: state.activeWaveformChannel,
       showClipping: state.adjustments.showClipping || false,
+      showFocusPeaking: state.showFocusPeaking,
     })),
   );
 
@@ -27,6 +28,10 @@ export default function ConnectedWaveform({ setDisplayMode, setAdjustments, them
     }));
   }, [setAdjustments]);
 
+  const onToggleFocusPeaking = useCallback(() => {
+    useEditorStore.getState().setEditor((state) => ({ showFocusPeaking: !state.showFocusPeaking }));
+  }, []);
+
   return (
     <Waveform
       hasWaveform={hasWaveform}
@@ -35,6 +40,8 @@ export default function ConnectedWaveform({ setDisplayMode, setAdjustments, them
       setDisplayMode={setDisplayMode}
       showClipping={showClipping}
       onToggleClipping={onToggleClipping}
+      showFocusPeaking={showFocusPeaking}
+      onToggleFocusPeaking={onToggleFocusPeaking}
       theme={theme}
     />
   );

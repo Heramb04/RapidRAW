@@ -3092,11 +3092,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Ẩn cảnh báo cháy sáng, mất chi tiết tối",
+        "hideFocusPeaking": "Ẩn focus peaking",
         "histogram": "Biểu đồ histogram",
         "luma": "Độ sáng",
         "parade": "Dạng sóng theo kênh",
         "rgb": "Chồng RGB",
         "showClipping": "Hiện cảnh báo cháy sáng, mất chi tiết tối",
+        "showFocusPeaking": "Hiện focus peaking",
         "vectorscope": "Vectorscope"
       }
     },

@@ -99,7 +99,7 @@ struct GlobalAdjustments {
     lut_is_scene_referred: u32,
     vignette_center_x: f32,
     vignette_center_y: f32,
-    _pad_lut5: f32,
+    show_focus_peaking: u32,
 
     hdr_headroom: f32,
     output_peak: f32,
@@ -1305,6 +1305,19 @@ fn sharpen_tap(coords: vec2<i32>, max_idx: vec2<i32>, is_raw: u32) -> f32 {
     return sqrt(max(get_luma(s), 0.0));
 }
 
+fn focus_detail(coords: vec2<i32>, is_raw: u32) -> f32 {
+    let max_idx = vec2<i32>(textureDimensions(input_texture)) - vec2<i32>(1);
+    var sides = 0.0;
+    var corners = 0.0;
+    for (var i = -1; i <= 1; i += 2) {
+        sides += sharpen_tap(coords + vec2<i32>(i, 0), max_idx, is_raw) + sharpen_tap(coords + vec2<i32>(0, i), max_idx, is_raw);
+        corners += sharpen_tap(coords + vec2<i32>(i, i), max_idx, is_raw) + sharpen_tap(coords + vec2<i32>(i, -i), max_idx, is_raw);
+    }
+    let l = sharpen_tap(coords, max_idx, is_raw);
+    let blurred = (l + SH_MICRO_SIDE * sides + SH_MICRO_CORNER * corners) / (1.0 + 4.0 * (SH_MICRO_SIDE + SH_MICRO_CORNER));
+    return abs(l - blurred) * exp2(0.5 * adjustments.global.exposure);
+}
+
 fn sharpen_coherence(centre: f32, sides: vec4<f32>, corners: vec4<f32>) -> f32 {
     let tl = vec4<f32>(corners.x, sides.x, sides.y, centre);
     let tr = vec4<f32>(sides.x, corners.y, centre, sides.z);
@@ -2191,6 +2204,11 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
         } else if (any(final_rgb < vec3<f32>(SHADOW_CLIP_THRESHOLD))) {
             final_rgb = SHADOW_WARNING_COLOR;
         }
+    }
+
+    if (adjustments.global.show_focus_peaking == 1u) {
+        let FOCUS_PEAKING_COLOR = vec3<f32>(0.0, 1.0, 0.0);
+        final_rgb = mix(final_rgb, FOCUS_PEAKING_COLOR, smoothstep(0.03, 0.05, focus_detail(absolute_coord_i, is_raw)));
     }
 
     if (HIGH_PRECISION_OUTPUT == 0u) {

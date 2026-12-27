@@ -3321,11 +3321,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Ukryj ostrzeżenia przed przycięciem",
+        "hideFocusPeaking": "Ukryj focus peaking",
         "histogram": "Histogram",
         "luma": "Luma",
         "parade": "Parada (Parade)",
         "rgb": "Nakładka RGB",
         "showClipping": "Pokaż ostrzeżenia przed przycięciem",
+        "showFocusPeaking": "Pokaż focus peaking",
         "vectorscope": "Wektroskop"
       }
     },
