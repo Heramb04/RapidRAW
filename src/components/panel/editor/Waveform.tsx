@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, memo } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
-import { AlertOctagon } from 'lucide-react';
+import { AlertOctagon, Focus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { DisplayMode } from '../../../utils/adjustments';
 import { useResolvedTheme } from '../../../hooks/useResolvedTheme';
@@ -13,6 +13,8 @@ interface WaveformProps {
   setDisplayMode: (mode: string) => void;
   showClipping?: boolean;
   onToggleClipping?: () => void;
+  showFocusPeaking?: boolean;
+  onToggleFocusPeaking?: () => void;
   theme?: string;
 }
 
@@ -467,6 +469,8 @@ function Waveform({
   setDisplayMode,
   showClipping,
   onToggleClipping,
+  showFocusPeaking,
+  onToggleFocusPeaking,
   theme,
 }: WaveformProps) {
   const { t } = useTranslation();
@@ -501,9 +505,12 @@ function Waveform({
     };
   }, []);
 
-  const baseButtonClass =
-    'relative grow text-center px-1.5 py-1 text-xs rounded-lg font-medium transition-colors duration-150';
+  const baseButtonClass = 'relative grow text-center p-1 text-xs rounded-lg font-medium transition-colors duration-150';
   const inactiveButtonClass = 'text-text-primary hover:bg-bg-tertiary';
+  const overlayButtonClass = (isActive?: boolean) =>
+    `relative flex items-center justify-center w-7 h-7 shrink-0 rounded-lg transition-colors duration-150 ${
+      isActive ? 'bg-accent text-button-text' : inactiveButtonClass
+    }`;
 
   const isLoaderMode = [
     DisplayMode.Luma,
@@ -597,7 +604,7 @@ function Waveform({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.1, ease: 'easeOut', delay: 0.05 }}
-              className="flex items-center justify-center gap-1 p-1 bg-surface/90 backdrop-blur-md rounded-lg w-full shadow-lg border border-white/5"
+              className="flex items-center justify-center gap-0.5 p-1 bg-surface/90 backdrop-blur-md rounded-lg w-full shadow-lg border border-white/5"
             >
               {onToggleClipping && (
                 <>
@@ -606,11 +613,20 @@ function Waveform({
                     data-tooltip={
                       showClipping ? t('ui.waveform.tooltips.hideClipping') : t('ui.waveform.tooltips.showClipping')
                     }
-                    className={`relative flex items-center justify-center w-7 h-7 shrink-0 rounded-lg transition-colors duration-150 ${
-                      showClipping ? 'bg-accent text-button-text' : 'text-text-primary hover:bg-bg-tertiary'
-                    }`}
+                    className={overlayButtonClass(showClipping)}
                   >
                     <AlertOctagon size={14} />
+                  </button>
+                  <button
+                    onClick={onToggleFocusPeaking}
+                    data-tooltip={
+                      showFocusPeaking
+                        ? t('ui.waveform.tooltips.hideFocusPeaking')
+                        : t('ui.waveform.tooltips.showFocusPeaking')
+                    }
+                    className={overlayButtonClass(showFocusPeaking)}
+                  >
+                    <Focus size={14} />
                   </button>
                   <div className="w-px h-5 bg-white/20 mx-1 shrink-0"></div>
                 </>

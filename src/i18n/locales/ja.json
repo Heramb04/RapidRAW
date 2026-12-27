@@ -3092,11 +3092,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "白とび・黒つぶれ警告を非表示",
+        "hideFocusPeaking": "フォーカスピーキングを非表示",
         "histogram": "ヒストグラム",
         "luma": "輝度 (Luma)",
         "parade": "パレード",
         "rgb": "RGB重ね合わせ",
         "showClipping": "白とび・黒つぶれ警告を表示",
+        "showFocusPeaking": "フォーカスピーキングを表示",
         "vectorscope": "ベクトルスコープ"
       }
     },

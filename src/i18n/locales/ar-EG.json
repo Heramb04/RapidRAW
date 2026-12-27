@@ -3523,11 +3523,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "إخفاء تحذيرات القطع",
+        "hideFocusPeaking": "إخفاء إبراز مناطق التركيز",
         "histogram": "المدرج التكراري",
         "luma": "اللوما",
         "parade": "عرض الموجات المتوازية",
         "rgb": "تراكب RGB",
         "showClipping": "إظهار تحذيرات القطع",
+        "showFocusPeaking": "إظهار إبراز مناطق التركيز",
         "vectorscope": "مخطط المتجهات"
       }
     },

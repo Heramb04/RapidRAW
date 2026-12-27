@@ -3321,11 +3321,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Сховати попередження про відсічення",
+        "hideFocusPeaking": "Сховати фокус-пікінг",
         "histogram": "Гістограма",
         "luma": "Яскравість",
         "parade": "Парад",
         "rgb": "Накладання RGB",
         "showClipping": "Показати попередження про відсічення",
+        "showFocusPeaking": "Показати фокус-пікінг",
         "vectorscope": "Вектороскоп"
       }
     },

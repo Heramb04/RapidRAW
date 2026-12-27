@@ -3119,11 +3119,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Dölj klippningsvarningar",
+        "hideFocusPeaking": "Dölj fokuspeaking",
         "histogram": "Histogram",
         "luma": "Luma",
         "parade": "Paraddiagram",
         "rgb": "RGB-överlagring",
         "showClipping": "Visa klippningsvarningar",
+        "showFocusPeaking": "Visa fokuspeaking",
         "vectorscope": "Vektorskop"
       }
     },

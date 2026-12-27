@@ -3321,11 +3321,13 @@
     "waveform": {
       "tooltips": {
         "hideClipping": "Slėpti persišvietimo/nukirpimo įspėjimus",
+        "hideFocusPeaking": "Slėpti fokusavimo paryškinimą",
         "histogram": "Histograma",
         "luma": "Skaistis",
         "parade": "Spalvų paradas (Parade)",
         "rgb": "RGB persidengimas",
         "showClipping": "Rodyti persišvietimo/nukirpimo įspėjimus",
+        "showFocusPeaking": "Rodyti fokusavimo paryškinimą",
         "vectorscope": "Vektorskopas"
       }
     },

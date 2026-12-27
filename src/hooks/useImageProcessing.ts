@@ -55,6 +55,7 @@ export function useImageProcessing(
   const adjustments = useEditorStore((state) => state.adjustments);
   const previewOverride = useEditorStore((state) => state.previewOverride);
   const isWaveformVisible = useEditorStore((state) => state.isWaveformVisible);
+  const showFocusPeaking = useEditorStore((state) => state.showFocusPeaking && !state.showOriginal);
   const displayRevision = useEditorStore((state) => state.displayRevision);
   const activeWaveformChannel = useEditorStore((state) => state.activeWaveformChannel);
   const displaySize = useEditorStore((state) => state.displaySize);
@@ -184,7 +185,7 @@ export function useImageProcessing(
 
       try {
         const request = invoke<ArrayBuffer>(Invokes.ApplyAdjustments, {
-          jsAdjustments: payload,
+          jsAdjustments: { ...payload, showFocusPeaking },
           original: false,
           isInteractive: dragging,
           targetResolution: targetRes || null,
@@ -277,6 +278,7 @@ export function useImageProcessing(
       selectedImage?.path,
       calculateROI,
       isWaveformVisible,
+      showFocusPeaking,
       setEditor,
       previewJobIdRef,
       latestRenderedJobIdRef,
@@ -606,6 +608,7 @@ export function useImageProcessing(
     appSettings?.copyPasteSettings?.includedAdjustments,
     appSettings?.copyPasteSettings?.autoSync,
     isWaveformVisible,
+    showFocusPeaking,
     displayRevision,
   ]);
 
